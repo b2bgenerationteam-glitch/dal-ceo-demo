@@ -6,128 +6,371 @@
 <meta name="description" content="Dal Ceo, famiglia Nardin. Formaggi di latte crudo di produzione propria a San Giacomo di Musestrelle, Carbonera.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#24130c">
+<meta name="theme-color" content="#17351f">
 <link rel="preload" href="assets/lg.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"League Gothic";src:url(assets/lg.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Newsreader;src:url(assets/nr.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--fondo:#24130c;--testo:#f3e8d2;--accento:#f0c24b}
-*{box-sizing:border-box;margin:0;min-width:0}
-html{background:var(--fondo);color-scheme:dark}
-html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{background:var(--fondo);color:var(--testo);font:400 19px/1.5 Newsreader,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--testo);outline-offset:4px}
-.t{font-family:"League Gothic","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3.5rem,12vw,10rem);line-height:.9;letter-spacing:-.03em}
-.r{display:block;overflow:hidden;padding:.08em .06em 0 0;margin-top:-.08em}
-.r>span{display:block;will-change:transform}
+@font-face{font-family:Cabin;src:url(assets/cabin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--latte:#fff;--fieno:#f0c95c;--fieno2:#fbeec6;--prato:#22492f;--prato2:#17351f;--ink:#1c2a20;--ink2:#4b574e;--riga:#d8ddd3;--no:#8b2f1f;--lato:clamp(20px,3.6vw,60px);--barra:68px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--barra)}
+body{margin:0;background:var(--latte);color:var(--ink);font:18px/1.55 Cabin,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.nome{font-family:"League Gothic","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.03em;line-height:.9;margin:0;text-wrap:balance}
+h1,h2{font-size:clamp(3.5rem,12vw,10rem)}
+h2.m{font-size:clamp(3.5rem,8.2vw,7.6rem)}
+.p{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .05em .04em 0;margin:-.2em -.05em -.04em 0}
+.p>span{display:inline-block}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+figure{margin:0;overflow:hidden;position:relative}
+figure img{position:absolute;left:0;top:-9%;height:118%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--prato);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:0;border-radius:4px;background:var(--prato);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--prato2)}
+.btn.vuoto{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.vuoto:hover{background:var(--ink);color:#fff}
 
-.logo{z-index:4;position:absolute;left:clamp(20px,3.4vw,56px);top:26px;font:400 34px/1 "League Gothic","Arial Narrow",sans-serif;text-transform:uppercase;text-decoration:none;letter-spacing:-.01em;padding:8px 0}
-.azioni{position:fixed;z-index:20;top:22px;right:clamp(20px,3.4vw,56px);display:flex;gap:8px}
-.azioni a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 20px;text-decoration:none;font-size:17px;font-weight:500;background:var(--fondo);border:1px solid rgb(243 232 210/.38);border-radius:2px;transition:background .25s,color .25s}
-.azioni a:hover{background:var(--testo);color:var(--fondo)}
-.azioni .wa{background:var(--accento);border-color:var(--accento);color:var(--fondo)}
+.demo{background:var(--prato2);color:#fff;font-size:15px;display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;justify-content:space-between;padding:4px var(--lato)}
+.demo button{min-height:44px;background:none;border:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+.demo :focus-visible,footer :focus-visible{outline-color:var(--fieno)}
+#chiuso{background:var(--no);color:#fff;font-weight:600;padding:12px var(--lato)}
+.nav{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;gap:26px;height:var(--barra);padding:0 var(--lato)}
+.nav a{text-decoration:none;font-weight:500}
+.nav>a{padding-block:12px}
+.nav>a:not(.logo):hover{text-decoration:underline}
+.logo{font:400 38px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin-right:auto}
+.contatti{display:flex;gap:6px}
+.contatti a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 16px;border-radius:4px;font-weight:600;box-shadow:inset 0 0 0 1px var(--prato);color:var(--prato)}
+.contatti a:hover,.contatti .wa{background:var(--prato);color:#fff}
 
-.hero{position:relative;height:235vh;height:235svh}
-.scena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.scena canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s}
+/* copertina */
+.hero{position:relative;height:240vh;height:240svh;background:var(--fieno)}
+.scena{position:sticky;top:var(--barra);height:calc(100vh - var(--barra));height:calc(100svh - var(--barra));overflow:hidden}
+.scena figure{position:absolute;inset:0 0 0 46%;clip-path:inset(0 0 0 calc((1 - var(--f,0))*76%))}
+.scena figure img{object-position:30% 50%}
+.scena canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
 .scena.pronta canvas{opacity:1}
-.scena img{display:none}
+.scena>img{position:absolute;right:10vw;top:12%;height:70%;width:auto}
+.scena.pronta>img{opacity:0}
 .piano{position:absolute;inset:0;z-index:2;pointer-events:none}
-.apre{height:100vh;height:100svh;padding:0 clamp(20px,3.4vw,56px) clamp(28px,4.5vh,52px);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(18px,3vh,30px)}
-.apre p{max-width:27ch;font-size:clamp(19px,1.55vw,24px);line-height:1.35;text-wrap:pretty}
-.segue{position:absolute;bottom:0;height:100vh;height:100svh;left:clamp(20px,3.4vw,56px);width:min(41ch,40vw);display:flex;flex-direction:column;justify-content:center;gap:28px}
-.segue .g{font-size:clamp(28px,3vw,46px);line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
-.segue p+p{font-size:20px;max-width:36ch}
+.piano a{pointer-events:auto}
+.apre{height:calc(100vh - var(--barra) - 52px);height:calc(100svh - var(--barra) - 52px);padding:0 var(--lato) clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(18px,3vh,28px)}
+.apre h1{font-size:clamp(3.5rem,min(10.4vw,19.5vh),10rem)}
+.apre h1>span{display:block}
+.apre p{font-size:clamp(19px,1.5vw,22px);line-height:1.4;max-width:33ch}
+.azioni{display:flex;flex-wrap:wrap;gap:12px}
+.segue{position:absolute;bottom:0;left:var(--lato);width:min(36vw,560px);height:calc(100vh - var(--barra));height:calc(100svh - var(--barra));display:flex;flex-direction:column;justify-content:center;gap:24px}
+.segue p{font-size:clamp(19px,1.6vw,23px);line-height:1.45}
 
-.nastro{position:relative;z-index:3;background:var(--testo);color:var(--fondo);overflow:hidden;padding:18px 0 14px}
-.nastro ul{display:flex;width:max-content;list-style:none;padding:0}
-.nastro li{font:400 clamp(46px,6.4vw,92px)/1 "League Gothic","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;padding-right:.62em;position:relative}
+.nastro{background:var(--prato);color:#fff;overflow:hidden;padding:20px 0 14px}
+.nastro ul{display:flex;width:max-content;list-style:none;padding:0;margin:0}
+.nastro li{font:400 clamp(46px,6.6vw,96px)/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;padding-right:.62em;position:relative}
 .nastro li::after{content:"";position:absolute;right:.24em;top:.36em;width:.16em;height:.16em;border-radius:50%;background:currentColor}
-.fine{padding:26px clamp(20px,3.4vw,56px);font-size:16px}
 
+/* la strada del latte: quattro tappe che si sovrappongono */
+.testa{padding:clamp(72px,10vw,150px) var(--lato) clamp(44px,6vw,84px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,32ch);gap:24px 60px;align-items:end}
+.testa p{font-size:20px;color:var(--ink2)}
+.tappe{list-style:none;margin:0;padding:0}
+.tappe li{position:sticky;top:var(--barra);height:calc(100vh - var(--barra));height:calc(100svh - var(--barra));display:grid;grid-template-columns:1.1fr 1fr;background:var(--b)}
+.tappe li:nth-child(even) figure{order:1}
+.tappe div{padding:var(--lato);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.tappe .num{font-weight:600;font-size:17px}
+.tappe h3{font-size:clamp(3.5rem,min(10.5vw,20vh),10rem)}
+.tappe p{font-size:clamp(20px,1.75vw,26px);line-height:1.4;max-width:30ch;margin-top:22px}
+
+/* formaggi e cassetta */
+.lista{background:var(--fieno2);padding-bottom:clamp(64px,8vw,120px);position:relative}
+.banco{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;padding-inline:var(--lato)}
+.lista ul{list-style:none;margin:0;padding:0}
+#prodotti li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:0 20px;align-items:center;min-height:124px;padding:10px 0;border-top:1px solid #cdb979}
+#prodotti img{width:104px;height:104px;object-fit:contain;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+#prodotti li:hover img{transform:scale(1.14) rotate(-6deg)}
+#prodotti p{color:var(--ink2);line-height:1.35}
+#prodotti h3{font-size:clamp(34px,3.2vw,48px);line-height:.95;letter-spacing:-.015em;margin-bottom:5px}
+.st{font-weight:600;font-size:15px;color:var(--prato)}
+.off .st{color:var(--no)}
+#prodotti .off h3{color:var(--ink2)}
+#prodotti .off img{filter:grayscale(1);opacity:.45}
+.qta{display:flex;align-items:center;background:#fff;border-radius:4px}
+.qta button{width:44px;height:50px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--prato);font-weight:600}
+.qta button:hover{background:var(--prato);color:#fff}
+.qta button:disabled{opacity:.3;cursor:default;background:none;color:var(--prato)}
+.qta output{width:26px;text-align:center;font-weight:700}
+.lato{position:sticky;top:calc(var(--barra) + 18px)}
+#cassetta{position:relative;height:min(520px,54vh);background:var(--fieno);border-radius:6px 6px 0 0;overflow:hidden}
+#cassetta canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .4s}
+#cassetta.pronta canvas{opacity:1}
+#cassetta canvas:active{cursor:grabbing}
+#aiuto{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:15px;pointer-events:none;padding-inline:14px}
+.conto{background:#fff;border-radius:0 0 6px 6px;padding:16px 22px 22px;display:grid;gap:12px}
+.conto header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.conto header button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0}
+#dentro{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;max-height:96px;overflow-y:auto;align-items:center}
+#dentro button{border:0;background:var(--fieno2);border-radius:4px;min-height:44px;padding:6px 12px;cursor:pointer;font-weight:500}
+#dentro button:hover{background:var(--fieno)}
+#dentro button span{margin-left:8px;font-weight:700}
+.nota{margin:32px var(--lato) 0;font-size:16px;color:var(--ink2);max-width:75ch}
+
+.ceste{background:var(--prato);color:#fff;display:grid;grid-template-columns:1fr 1fr}
+.ceste figure{min-height:min(860px,96vh)}
+.ceste div{padding:clamp(56px,7vw,110px) var(--lato);display:grid;gap:26px;align-content:center;justify-items:start}
+.ceste p{font-size:21px;max-width:38ch}
+.ceste .btn{background:var(--fieno);color:var(--ink)}
+.ceste .btn:hover{background:#fff}
+.ceste :focus-visible{outline-color:#fff}
+
+.casa{padding-bottom:clamp(64px,8vw,120px)}
+.casa .testo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(24px,4vw,64px);padding:0 var(--lato) clamp(48px,6vw,90px);font-size:20px}
+.casa dl{margin:0 var(--lato)}
+.casa dl div{display:grid;grid-template-columns:1fr minmax(0,24ch);align-items:end;gap:6px 30px;border-top:2px solid var(--ink);padding:22px 0 14px}
+.casa .nome{font-size:clamp(3.5rem,11vw,9.6rem)}
+.casa dd{margin:0 0 .5em;font-size:21px;line-height:1.35}
+
+.pren{background:var(--fieno);padding-bottom:clamp(64px,8vw,120px)}
+.pren .testa p{color:var(--ink)}
+.pren .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:start;padding-inline:var(--lato)}
+form{display:grid;gap:18px}
+label{font-weight:600;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:52px;padding:10px 14px;border:1px solid #7b6a2c;border-radius:4px;background:#fff;font-size:17px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg{background:#fff;border-radius:14px 14px 14px 2px;padding:26px 28px;white-space:pre-line;font-size:19px;overflow-wrap:anywhere}
+.sotto{margin-top:14px;font-size:16px}
+#esito{font-weight:600}
+
+.dove .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,5vw,80px);padding:0 var(--lato) clamp(72px,9vw,130px);font-size:20px}
+.dove h3{font-size:clamp(38px,3.6vw,54px);letter-spacing:-.015em;margin-bottom:16px}
+.dove table{border-collapse:collapse;width:100%}
+.dove td{padding:5px 0;vertical-align:top}
+.dove td+td{text-align:right}
+.dove p+p{margin-top:12px}
+.dc{font-size:16px;color:var(--no);margin-top:12px}
+footer{background:var(--prato2);color:#fff;padding:36px var(--lato);font-size:15px;display:grid;gap:14px}
+summary{cursor:pointer;min-height:32px}
+footer li{margin:4px 0}
+
+dialog{border:0;border-radius:8px;padding:0;width:min(560px,100% - 28px);max-height:88vh;color:var(--ink)}
+dialog::backdrop{background:rgba(15,30,20,.65)}
+dialog .d{padding:26px;display:grid;gap:16px}
+dialog h2{font-size:48px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--riga);margin:0;min-height:50px;font-weight:500;cursor:pointer}
+.sw input{appearance:none;flex:none;width:52px;min-height:30px;height:30px;padding:0;border:0;border-radius:15px;background:#b9c0b6;position:relative;cursor:pointer}
+.sw input::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}
+.sw input:checked{background:var(--prato)}
+.sw input:checked::after{left:25px}
+
+@media(max-width:1120px){.nav{gap:18px}.nav>a.v{display:none}}
 @media(max-width:860px),(prefers-reduced-motion:reduce){
  .hero{height:auto}
- .scena{position:relative;height:auto;overflow:visible}
+ .scena{position:relative;top:0;height:auto}
  .scena canvas{display:none}
  .piano{position:relative;pointer-events:auto}
+ .segue{position:static;height:auto}
+ .tappe li{position:relative;top:0}
 }
 @media(max-width:860px){
- body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- .logo{top:14px}
- .azioni{top:auto;left:0;right:0;bottom:0;gap:0;background:var(--fondo);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid rgb(243 232 210/.25)}
- .azioni a{flex:1;min-height:68px;border:0;border-radius:0;padding:6px 4px;font-size:18px}
- .scena img{display:block;position:relative;width:min(106%,600px);max-width:none;height:auto;margin:58px 0 -44px 50%;transform:translateX(-50%)}
+ :root{--barra:60px}
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ .nav .contatti{position:fixed;z-index:30;left:0;right:0;bottom:0;gap:0;background:#fff;border-top:1px solid var(--riga);padding-bottom:env(safe-area-inset-bottom)}
+ .contatti a{flex:1;min-height:66px;border-radius:0;box-shadow:none;font-size:18px;padding:6px 4px}
+ .logo{font-size:34px}
+ .testa,.banco,.ceste,.pren .g,.dove .g,.casa .testo,.tappe li,.casa dl div{grid-template-columns:minmax(0,1fr)}
+ .scena figure{display:none}
+ .scena>img{position:relative;right:auto;top:auto;height:auto;width:min(104%,560px);max-width:none;margin:14px 0 -30px 50%;transform:translateX(-50%)}
  .hero{overflow:clip}
- .apre{height:auto;display:block;padding:0 20px 34px;position:relative}
- .apre p{max-width:31ch;margin-top:18px;font-size:20px}
- .segue{position:static;height:auto;width:auto;padding:52px 20px 72px;gap:20px}
- .segue .g{font-size:31px}
+ .apre{height:auto;display:grid;padding-bottom:44px;position:relative}
+ .segue{width:auto;padding:0 20px 56px;gap:18px}
+ .tappe li{height:auto}
+ .tappe li:nth-child(even) figure{order:0}
+ .tappe figure{height:64vw}
+ .tappe div{padding:26px 20px 48px;gap:14px}
+ .tappe p{margin-top:14px}
+ .ceste figure{min-height:78vw}
+ .lato{order:-1;top:var(--barra);z-index:3;margin-inline:-20px}
+ #cassetta{height:min(215px,27vh);border-radius:0}
+ #aiuto{font-size:14px;bottom:5px}
+ .conto{border-radius:0;padding:2px 20px 8px;gap:2px;border-bottom:1px solid #cdb979}
+ .conto .btn{display:none}
+ #dentro{flex-wrap:nowrap;overflow-x:auto}#dentro button{flex:none}
+ #prodotti li{grid-template-columns:68px minmax(0,1fr) auto;gap:0 12px}
+ #prodotti img{width:68px;height:68px}
+ #prodotti h3{font-size:32px}
+ .qta button{width:40px}
+ .casa dd{margin-bottom:.3em}
 }
-@media(min-width:861px) and (prefers-reduced-motion:reduce),(min-width:861px) and (scripting:none){
- .scena img{display:block;position:absolute;right:5vw;top:14vh;height:66vh;width:auto}
- .segue{position:static;width:auto;max-width:60ch;margin-left:clamp(20px,3.4vw,56px);height:auto;padding-block:90px}
-}
-.ferma .scena img{display:block;position:absolute;right:5vw;top:14vh;height:66vh;width:auto}
+@media(max-width:460px){.due{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px) and (prefers-reduced-motion:reduce){.segue{padding-block:0 70px}.scena{position:absolute;inset:0 0 auto;height:calc(100vh - var(--barra))}.segue{padding-left:0}}
+@media(prefers-reduced-motion:reduce){*,::after{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="#inizio">Dal Ceo</a>
-  <nav class="azioni" aria-label="Contatti">
-    <a href="tel:+393471164608">Chiama</a>
-    <a class="wa" href="https://wa.me/393471164608">WhatsApp</a>
-    <a href="https://www.google.com/maps/dir/?api=1&destination=45.70352,12.33006">Indicazioni</a>
-  </nav>
-</header>
-<main id="inizio">
-<section class="hero" aria-labelledby="titolo">
-  <div class="scena"><canvas aria-hidden="true"></canvas><img src="assets/forma.webp" width="884" height="830" alt="Una forma di formaggio con uno spicchio tagliato"></div>
+<div class="demo"><span>Demo preparata da B2B Generation. Nulla viene salvato né inviato.</span><button type="button" id="apri">Prova la parte riservata a voi</button></div>
+<div id="chiuso" role="status" hidden><p></p></div>
+<header class="nav"><a class="logo" href="#inizio">Dal Ceo</a><a class="v" href="#strada">La strada del latte</a><a class="v" href="#formaggi">Formaggi</a><a class="v" href="#ceste">Ceste</a><a class="v" href="#famiglia">La famiglia</a><a class="v" href="#dove">Orari e strada</a><a href="#prenota">Prenota<span id="n"></span></a>
+<nav class="contatti" aria-label="Contatti"><a href="tel:+393471164608">Chiama</a><a class="wa" href="https://wa.me/393471164608">WhatsApp</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=45.70352,12.33006">Indicazioni</a></nav></header>
+<main>
+<section class="hero" id="inizio" aria-labelledby="titolo">
+  <div class="scena"><figure><img data-par src="assets/vacche.webp" width="960" height="638" alt="Vacche pezzate nere che mangiano il fieno in stalla"></figure><canvas aria-hidden="true"></canvas><img src="assets/forma.webp" alt="Una forma di formaggio con uno spicchio tagliato" id="fissa"></div>
   <div class="piano">
     <div class="apre">
-      <h1 class="t" id="titolo"><span class="r"><span>Meno di</span></span><span class="r"><span>cento</span></span><span class="r"><span>metri</span></span></h1>
-      <p>È la distanza tra la stalla dove mungiamo e il laboratorio dove il latte diventa formaggio.</p>
+      <h1 id="titolo" data-t><span>Dalla stalla</span> <span>al formaggio,</span> <span>cento metri</span></h1>
+      <p>Latte crudo delle nostre vacche, lavorato subito dopo la mungitura. A San Giacomo di Musestrelle, Carbonera.</p>
+      <div class="azioni"><a class="btn" href="#formaggi">Guarda cosa c’è oggi</a><a class="btn vuoto" href="#dove">Vieni in spaccio</a></div>
     </div>
     <div class="segue">
-      <p class="g">Il latte lo lavoriamo crudo, subito dopo la mungitura. Viene dalle nostre vacche, nutrite con i foraggi dei nostri campi.</p>
-      <p>Famiglia Nardin, San Giacomo di Musestrelle, Carbonera. Spaccio aperto dal 2021.</p>
+      <h2 class="m" data-t>Latte nostro, poche forme</h2>
+      <p>Lavoriamo come Piccola Produzione Locale del Veneto: una sessantina di bovine, il foraggio dei nostri campi e la vendita diretta.</p>
     </div>
   </div>
 </section>
-<div class="nastro"><ul id="nastro"><li>Latteria</li><li>Caciotte</li><li>Formaggelle</li><li>Stracchino</li><li>Ricotta fresca</li><li>Ricotta affumicata</li><li>Yogurt</li></ul></div>
-<p class="fine">Seconda demo di B2B Generation, prima sezione. La forma è un modello 3D illustrativo.</p>
+
+<div class="nastro"><ul id="nastro"><li>Latteria</li><li>Caciotta</li><li>Formaggella</li><li>Stracchino</li><li>Ricotta fresca</li><li>Ricotta affumicata</li><li>Yogurt</li></ul></div>
+
+<section id="strada">
+  <div class="testa"><h2 data-t>La strada che fa il latte</h2><p>Il campo, la stalla, il laboratorio e lo spaccio sono nello stesso posto. Il latte che diventa formaggio non sale mai su un camion.</p></div>
+  <ol class="tappe">
+    <li style="--b:var(--fieno2)"><figure><img data-par loading="lazy" src="assets/prato.webp" alt="Un prato da fieno"></figure><div><span class="num">Tappa 1 di 4</span><section><h3 data-t>Il campo</h3><p>Foraggi e farine li coltiviamo noi. Niente insilati, niente mangimi concentrati.</p></section></div></li>
+    <li style="--b:var(--fieno)"><figure><img data-par loading="lazy" style="object-position:86% 50%" src="assets/vitello.webp" alt="Una vacca con il suo vitello appena nato"></figure><div><span class="num">Tappa 2 di 4</span><section><h3 data-t>La stalla</h3><p>Una sessantina di bovine, munte a meno di cento metri dal laboratorio.</p></section></div></li>
+    <li style="--b:#fff"><figure><img data-par loading="lazy" src="assets/caglio.webp" alt="Due mani tagliano la cagliata in una vasca d’acciaio"></figure><div><span class="num">Tappa 3 di 4</span><section><h3 data-t>Il laboratorio</h3><p>Il latte crudo si lavora appena munto, a vista, due volte la settimana.</p></section></div></li>
+    <li style="--b:var(--prato);color:#fff"><figure><img data-par loading="lazy" src="assets/spaccio.webp" alt="Formaggi su scaffali di legno"></figure><div><span class="num">Tappa 4 di 4</span><section><h3 data-t>Lo spaccio</h3><p>È nella vecchia stalla di casa, aperto dal 2021. Il formaggio lo prendi da chi lo fa.</p></section></div></li>
+  </ol>
+</section>
+
+<section class="lista" id="formaggi">
+  <div class="testa"><h2 data-t>Riempi la tua cassetta</h2><p>Questo è quello che c’è oggi in spaccio. Scegli i formaggi, li vedi cadere nella cassetta e noi te la teniamo da parte.</p></div>
+  <div class="banco">
+  <ul id="prodotti"></ul>
+  <div class="lato"><div id="cassetta"><canvas aria-hidden="true"></canvas><p id="aiuto">La cassetta è vuota. Aggiungi il primo formaggio.</p></div>
+   <div class="conto"><header><b id="quanti" role="status">Nessun prodotto</b><button type="button" id="svuota" hidden>Svuota</button></header><div id="dentro"></div><a class="btn" href="#prenota">Prenota la cassetta</a></div></div>
+  </div>
+  <p class="nota">Disponibilità di esempio. I prezzi si vedono in spaccio, oppure li aggiungiamo qui. Tutti i formaggi contengono latte; la caciotta alle noci contiene frutta a guscio.</p>
+</section>
+
+<section class="ceste" id="ceste">
+  <figure><img data-par loading="lazy" src="assets/forme.webp" alt="Forme di formaggio su scaffali di legno"></figure>
+  <div><h2 class="m" data-t>Una cesta con dentro casa nostra</h2><p>Per Natale, per Pasqua o per un pranzo tra amici. Scegli i formaggi, noi aggiungiamo i prodotti di altri produttori della zona e la confezioniamo.</p><button class="btn" type="button" id="cesta">Metti una cesta nella cassetta</button></div>
+</section>
+
+<section class="casa" id="famiglia">
+  <div class="testa" style="grid-template-columns:minmax(0,1fr)"><h2 data-t>Il Ceo è il più giovane di casa</h2></div>
+  <div class="testo">
+    <p>Ceo da noi vuol dire piccolo. È il soprannome di Sebastiano, l’ultimo dei Nardin, classe 2000. I formaggi li fa lui.</p>
+    <p>La famiglia alleva vacche a San Giacomo da sempre. Nel 2021 la vecchia stalla accanto a casa è diventata lo spaccio, con il laboratorio a fianco.</p>
+    <p>Lavoriamo come Piccola Produzione Locale del Veneto: poche forme, latte nostro, vendita diretta.</p></div>
+  <dl><div><dt class="nome" data-t>Sebastiano</dt><dd>Fa il formaggio e lo vende</dd></div><div><dt class="nome" data-t>Lidiano</dt><dd>La stalla e i campi</dd></div><div><dt class="nome" data-t>Giusi</dt><dd>In spaccio, con i clienti</dd></div><div><dt class="nome" data-t>Giordano</dt><dd>Una mano nei fine settimana e quando c’è più lavoro</dd></div></dl>
+</section>
+
+<section class="pren" id="prenota">
+  <div class="testa"><h2 data-t>Prenota e passa a ritirare</h2><p>Il messaggio si scrive da solo e ci arriva su WhatsApp. Ti confermiamo noi e paghi in spaccio.</p></div>
+  <div class="g"><form id="modulo">
+    <div class="due"><div><label for="nome">Il tuo nome</label><input id="nome" autocomplete="name" required></div>
+    <div><label for="giorno">Quando passi</label><select id="giorno"><option>domani mattina</option><option>domani pomeriggio</option><option>sabato mattina</option><option>la settimana prossima</option></select></div></div>
+    <div><label for="note">Vuoi dirci altro?</label><textarea id="note" rows="2"></textarea></div>
+    <button class="btn" type="submit">Invia su WhatsApp</button>
+    <p id="esito" role="status"></p>
+  </form>
+  <div><label id="lm">Il messaggio che riceviamo</label><div class="msg" id="msg" aria-labelledby="lm"></div><p class="sotto">Vuoi cambiare qualcosa? <a href="#formaggi">Torna ai formaggi</a></p></div></div>
+</section>
+
+<section class="dove" id="dove">
+  <div class="testa"><h2 data-t>Orari e strada</h2></div>
+  <div class="g">
+    <div><h3>Spaccio</h3><table><tr><td>Lunedì – sabato</td><td>8:30 – 13:00<br>17:00 – 20:30</td></tr><tr><td>Domenica</td><td>10:00 – 12:00</td></tr></table><p class="dc">Orari estivi del 2022: quelli attuali sono da confermare.</p></div>
+    <div><h3>Dove siamo</h3><p>Via Grande di San Giacomo, 66<br>31030 Carbonera (TV)</p><p><a href="https://www.google.com/maps/search/?api=1&query=45.70352,12.33006">Apri la strada su Google Maps</a></p></div>
+    <div><h3>Contatti</h3><p>Telefono e WhatsApp<br><a href="tel:+393471164608">347 116 4608</a></p><p><a href="https://www.instagram.com/dal_ceo_soc.agr._nardin/">Instagram</a>, <a href="https://www.facebook.com/PPLaziendaAgricolaNardinLidiano/">Facebook</a></p></div>
+  </div>
+
+</section>
 </main>
+<footer><p>Dal Ceo, famiglia Nardin. Demo di B2B Generation: testi, disponibilità e orari sono da approvare con il caseificio. La forma e la cassetta sono modelli 3D illustrativi.</p>
+<details><summary>Crediti delle fotografie</summary><p>Immagini provvisorie di altre aziende, da sostituire con quelle del caseificio.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Cows_at_an_organic_farm.jpg">Vacche in stalla</a>, sacratomato_hr, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, ritagliata e ridimensionata</li><li><a href="https://commons.wikimedia.org/wiki/File:Fromages_en_cours_d%27affinage.jpg">Forme in stagionatura</a>, Celeda, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, ritagliata e ridimensionata</li><li><a href="https://commons.wikimedia.org/wiki/File:Maehwiese-Naturpark-Trudner-Horn.jpg">Prato da fieno</a>, Hannes M., <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, ritagliata e ridimensionata</li><li><a href="https://commons.wikimedia.org/wiki/File:Sheep_milk_cheesemaking_%E2%80%93_cutting_the_curd.jpg">Taglio della cagliata</a>, Johann Jaritz, <a href="https://creativecommons.org/licenses/by-sa/3.0/at/">CC BY-SA 3.0 AT</a>, ritagliata e ridimensionata</li><li><a href="https://commons.wikimedia.org/wiki/File:Handmade_cacioricotta_cheeses_in_Puglia_(29133420862).jpg">Formaggi sugli scaffali</a>, Andrew Green, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, ritagliata e ridimensionata</li><li><a href="https://commons.wikimedia.org/wiki/File:Holstein_cow_with_one-day_calf_01.jpg">Vacca con il vitello</a>, Witia, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, ritagliata e ridimensionata</li></ul></details></footer>
+<dialog id="pan" aria-labelledby="pt"><div class="d"><h2 id="pt">La vostra parte riservata</h2><p>Dal telefono, in pochi secondi: spegnete quello che è finito o avvisate di una chiusura. Il sito cambia subito.</p><div id="sw"></div>
+<div><label for="avviso">Avviso di chiusura</label><input id="avviso" placeholder="Es. chiusi dal 24 al 29 dicembre"></div><button class="btn" type="button" id="fatto">Salva e guarda il sito</button></div></dialog>
 <script src="assets/gsap.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
 <script src="assets/lenis.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const P=[["Latteria fresca","Latte crudo, sa ancora di latte",1],["Latteria stagionata","La stessa forma, mesi dopo: sa di fieno",1],["Caciotta","Morbida, da tavola",1],["Caciotta alle noci","Con le noci nella pasta",1],["Formaggella","Piccola, da finire in due giorni",1],["Stracchino","Fresco e cremoso",0],["Formaggio da fare cotto","Per la piastra e per la griglia",1],["Ricotta fresca","Appena fatta, buona anche per i dolci",1],["Ricotta affumicata","Da grattugiare sulla pasta",1],["Yogurt","Dal nostro latte",1]];
+let s={on:P.map(p=>!!p[2]),q:P.map(()=>0),c:0,av:"",f:{}};
+const campi=["nome","giorno","note"];
+$("prodotti").innerHTML=P.map((p,i)=>`<li id="p${i}"><img alt="" hidden width="84" height="84"><div style="grid-column:2"><h3>${p[0]}</h3><p>${p[1]}</p><span class="st"></span></div><div class="qta"><button type="button" data-i="${i}" data-d="-1" aria-label="Togli ${p[0]}">−</button><output>0</output><button type="button" data-i="${i}" data-d="1" aria-label="Aggiungi ${p[0]}">+</button></div></li>`).join("");
+$("sw").innerHTML=P.map((p,i)=>`<label class="sw" for="s${i}">${p[0]}<input type="checkbox" role="switch" id="s${i}"></label>`).join("");
+let allinea=null;
+const togli=i=>{if(i===P.length)s.c=Math.max(0,s.c-1);else s.q[i]=Math.max(0,s.q[i]-1);disegna()};
+window.dalCeo={togli,collega:f=>{allinea=f;disegna()}};
+const disegna=()=>{
+  P.forEach((p,i)=>{const l=$("p"+i),b=l.querySelectorAll("button");l.classList.toggle("off",!s.on[i]);l.querySelector(".st").textContent=s.on[i]?"Disponibile":"Finito, torna alla prossima lavorazione";l.querySelector("output").textContent=s.q[i];b[0].disabled=!s.q[i];b[1].disabled=!s.on[i];$("s"+i).checked=s.on[i]});
+  const righe=P.map((p,i)=>s.q[i]?`${s.q[i]} × ${p[0]}`:"").filter(Boolean);
+  if(s.c)righe.push(`${s.c} × Cesta regalo`);
+  const t=s.q.reduce((a,b)=>a+b,0)+s.c;
+  $("n").textContent=t?`\u00a0(${t})`:"";
+  $("msg").textContent=t?`Buongiorno, sono ${$("nome").value.trim()||"…"}.\nVorrei prenotare:\n${righe.join("\n")}\n\nPasso ${$("giorno").value}.${$("note").value.trim()?"\n"+$("note").value.trim():""}`:"Non hai ancora scelto nulla. Aggiungi un formaggio o una cesta e il messaggio compare qui.";
+  const voci=[...P.map((p,i)=>[p[0],s.q[i],i]),["Cesta regalo",s.c,P.length]].filter(v=>v[1]);
+  $("quanti").textContent=t?`${t} ${t===1?"prodotto":"prodotti"} nella cassetta`:"Nessun prodotto";
+  $("dentro").innerHTML=voci.length?voci.map(v=>`<button type="button" data-i="${v[2]}" aria-label="Togli ${v[0]}">${v[1]} × ${v[0]}<span aria-hidden="true">×</span></button>`).join(""):"I formaggi che scegli compaiono qui.";
+  $("svuota").hidden=!t;
+  $("aiuto").textContent=t?(t>20?"La cassetta è piena: il resto lo prepariamo a parte.":"Trascina per girarla, tocca un formaggio per toglierlo"):"La cassetta è vuota. Aggiungi il primo formaggio.";
+  $("cesta").textContent=s.c?`${s.c} ${s.c===1?"cesta":"ceste"} nella cassetta, aggiungine un’altra`:"Metti una cesta nella cassetta";
+  allinea?.([...s.q,s.c]);
+  $("chiuso").hidden=!s.av;$("chiuso").firstElementChild.textContent=s.av;
+};
+$("prodotti").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;s.q[i]=Math.max(0,s.q[i]+ +b.dataset.d);disegna()});
+$("sw").addEventListener("change",e=>{const i=+e.target.id.slice(1);s.on[i]=e.target.checked;if(!s.on[i])s.q[i]=0;disegna()});
+$("cesta").addEventListener("click",()=>{s.c++;disegna()});
+$("dentro").addEventListener("click",e=>{const b=e.target.closest("button");if(b)togli(+b.dataset.i)});
+$("svuota").addEventListener("click",()=>{s.q.fill(0);s.c=0;disegna()});
+$("avviso").addEventListener("input",e=>{s.av=e.target.value.trim();disegna()});
+$("apri").addEventListener("click",()=>$("pan").showModal());
+$("fatto").addEventListener("click",()=>{$("pan").close();s.av?scrollTo(0,0):$("formaggi").scrollIntoView()});
+campi.forEach(i=>$(i).addEventListener("input",disegna));
+$("modulo").addEventListener("submit",e=>{e.preventDefault();$("esito").textContent=s.q.some(Boolean)||s.c?"Nel sito vero ora si apre WhatsApp con questo messaggio. In questa demo non è partito nulla.":"Scegli prima almeno un prodotto dalla lista dei formaggi."});
+disegna();
+}
+</script>
 <script type="module">
 const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,largo=matchMedia("(min-width:861px)");
-const {gsap,ScrollTrigger,Lenis}=window;
+const {gsap,ScrollTrigger,Lenis}=window,anima=gsap&&ScrollTrigger&&!calmo;
 // il nastro si ripete per scorrere senza stacchi; le copie non si leggono due volte
 const n=document.getElementById("nastro");
 for(const l of [...n.children,...n.children]){const c=l.cloneNode(true);c.setAttribute("aria-hidden","true");n.append(c)}
-if(gsap&&ScrollTrigger&&!calmo){
+const hero=document.querySelector(".hero"),scena=hero.querySelector(".scena");
+if(anima){
  gsap.registerPlugin(ScrollTrigger);
- if(Lenis){const l=new Lenis({lerp:.11});l.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0)}
- gsap.from(".t .r>span",{yPercent:108,duration:1.25,ease:"expo.out",stagger:.12,delay:.1});
- gsap.to(n,{xPercent:-100/3,duration:32,ease:"none",repeat:-1});
- gsap.to(".scena img",{yPercent:-7,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"60% top",scrub:true}});
+ if(Lenis){
+  const l=new Lenis({lerp:.11,prevent:e=>e.closest?.("dialog,#dentro")});l.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const d=document.querySelector(a.hash);if(!d)return;e.preventDefault();history.replaceState(null,"",a.hash);l.scrollTo(a.hash==="#inizio"?0:d,{offset:a.hash==="#inizio"?0:-document.querySelector(".nav").offsetHeight,duration:1.4})});
+ }
+ // titoli: ogni parola sale da dietro la sua maschera
+ for(const t of document.querySelectorAll("[data-t]")){
+  const nodi=t.querySelectorAll(":scope>span");
+  for(const r of nodi.length?nodi:[t])r.innerHTML=r.textContent.trim().split(/\s+/).map(w=>`<span class="p"><span>${w}</span></span>`).join(" ");
+  gsap.from(t.querySelectorAll(".p>span"),{yPercent:115,duration:1.1,ease:"expo.out",stagger:.07,...(t.id==="titolo"?{delay:.1}:{scrollTrigger:{trigger:t,start:"top 94%",once:true}})});
+ }
+ gsap.to(n,{xPercent:-100/3,duration:34,ease:"none",repeat:-1});
+ for(const i of document.querySelectorAll("[data-par]"))gsap.fromTo(i,{yPercent:-6},{yPercent:6,ease:"none",scrollTrigger:{trigger:i.closest(".hero")||i.parentNode,start:"top bottom",end:"bottom top",scrub:true}});
+ gsap.to("#fissa",{yPercent:-6,ease:"none",scrollTrigger:{trigger:hero,start:"top top",end:"60% top",scrub:true}});
 }
-const scena=document.querySelector(".scena"),cv=scena.querySelector("canvas");
+if(!anima)scena.style.setProperty("--f",calmo?0:1);
+// copertina: la forma gira, si apre, e la foto della stalla si allarga dietro
 const tre=async()=>{
- if(calmo||!largo.matches||!gsap||tre.fatto)return;tre.fatto=true;
+ if(!anima||!largo.matches||tre.fatto)return;tre.fatto=true;
+ let v=0,m=0,vis=true,f=null;
+ ScrollTrigger.create({trigger:hero,start:"top "+document.querySelector(".nav").offsetHeight,end:"bottom bottom",onUpdate:s=>m=s.progress});
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(scena);
+ gsap.ticker.add(t=>{if(!vis||!largo.matches)return;v+=(m-v)*.09;scena.style.setProperty("--f",Math.min(1,v*1.15).toFixed(4));f?.disegna(v,t*1000)});
  try{
-  const {avvia}=await import("./assets/forma3d.js"),f=await avvia(cv);
-  let v=0,m=0,vis=true;
-  const misura=()=>{const w=scena.clientWidth,h=scena.clientHeight;if(!w||!h)return;const a=w/h,s=Math.min(1.34,a*.76);f.misura(w,h,Math.min(.92,a*.46),.12,s)};
-  addEventListener("resize",misura);misura();
-  ScrollTrigger.create({trigger:".hero",start:"top top",end:"bottom bottom",onUpdate:s=>m=s.progress});
-  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(scena);
-  gsap.ticker.add(t=>{if(!vis||!largo.matches)return;v+=(m-v)*.09;f.disegna(v,t*1000)});
-  scena.classList.add("pronta");
- }catch(e){document.documentElement.classList.add("ferma")}
+  const {avvia}=await import("./assets/forma3d.js"),g=await avvia(scena.querySelector("canvas"));
+  const misura=()=>{const w=scena.clientWidth,h=scena.clientHeight;if(!w||!h)return;const a=w/h;g.misura(w,h,Math.min(.96,a*.5),.08,Math.min(1.24,a*.68))};
+  addEventListener("resize",misura);misura();f=g;scena.classList.add("pronta");
+ }catch(e){console.warn("3D non disponibile",e)}
 };
 tre();largo.addEventListener("change",tre);
+// la cassetta 3D si carica quando ci si avvicina; se non parte, l'elenco funziona da solo
+const box=document.getElementById("cassetta");
+const guarda=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;guarda.disconnect();import("./assets/cassetta.js").catch(()=>box.hidden=true)},{rootMargin:"1400px 0px"});guarda.observe(box);
 </script>
 </body>
 </html>
